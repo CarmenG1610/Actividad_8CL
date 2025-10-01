@@ -1,0 +1,57 @@
+{% extends 'revista_umg/base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="text-center p-5 bg-light rounded shadow-sm mb-5">
+        <h1 class="display-4 mb-4">Bienvenido a la Revista UMG</h1>
+        <p class="lead">
+            Explora nuestras noticias, artículos y publicaciones académicas.
+        </p>
+        <a href="{% url 'publicaciones' %}" class="btn btn-primary btn-lg mt-3 me-2">Ver Publicaciones</a>
+        <a href="{% url 'estudiantes' %}" class="btn btn-secondary btn-lg mt-3">Ver Estudiantes</a>
+    </div>
+
+    
+    <div class="row text-center">
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Agregar Publicación</h5>
+                    <p class="card-text">Crea un nuevo artículo para la revista.</p>
+                    <a href="{% url 'nueva_publicacion' %}" class="btn btn-success btn-sm">Agregar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Agregar Estudiante Publicador</h5>
+                    <p class="card-text">Registra un estudiante que pueda publicar artículos.</p>
+                    <a href="{% url 'nuevo_publicador' %}" class="btn btn-primary btn-sm">Agregar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Agregar Estudiante Autoriza</h5>
+                    <p class="card-text">Registra un estudiante que autorice publicaciones.</p>
+                    <a href="{% url 'nuevo_autoriza' %}" class="btn btn-secondary btn-sm">Agregar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Agregar Comentario</h5>
+                    <p class="card-text">Permite comentar alguna publicación existente.</p>
+                    <a href="{% url 'nuevo_comentario' %}" class="btn btn-info btn-sm">Agregar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

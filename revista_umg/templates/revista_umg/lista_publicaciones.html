@@ -1,0 +1,49 @@
+{% extends 'revista_umg/base.html' %}
+
+{% block title %}Publicaciones{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">Publicaciones</h1>
+
+    <div class="mb-4 text-center">
+        <a href="{% url 'nueva_publicacion' %}" class="btn btn-primary me-2">Agregar Publicación</a>
+        <a href="{% url 'nuevo_comentario' %}" class="btn btn-secondary">Agregar Comentario</a>
+    </div>
+
+    <div class="row">
+        {% for pub in publicaciones %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ pub.titulo }}</h5>
+                        <p class="card-text">{{ pub.contenido|truncatewords:20 }}</p>
+                        <p class="text-muted">
+                            Publicado por: <strong>{{ pub.estudiante_publicador }}</strong><br>
+                            Autorizado por: <strong>{{ pub.estudiante_autoriza }}</strong><br>
+                            <small>{{ pub.fecha_creacion|date:"d M Y" }}</small>
+                        </p>
+
+                
+                        <a href="{% url 'detalle_publicacion' pub.id %}" class="btn btn-info btn-sm me-2">Ver</a>
+                        <a href="{% url 'editar_publicacion' pub.id %}" class="btn btn-warning btn-sm">Editar</a>
+                    </div>
+
+                    {% if pub.comentarios.all %}
+                        <div class="card-footer">
+                            <h6>Comentarios:</h6>
+                            <ul class="list-unstyled mb-0">
+                                {% for comentario in pub.comentarios.all %}
+                                    <li><strong>{{ comentario.estudiante }}:</strong> {{ comentario.contenido|truncatewords:10 }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-center">X No hay publicaciones disponibles.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
